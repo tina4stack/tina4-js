@@ -404,7 +404,10 @@ async function runDev() {
     appEsbuildOptions(cwd, { outfile: path.join(cwd, 'dist', 'main.js'), minify: false, sourcemap: true }),
   );
   await ctx.watch();
-  const { hosts, port: servedPort } = await ctx.serve({ servedir: cwd, port });
+  // The scaffold's router runs in history mode, so a reload on /about asks for a
+  // path that is not a file. esbuild's `fallback` answers only when no file
+  // matches, so real files and the /esbuild live-reload channel are untouched.
+  const { hosts, port: servedPort } = await ctx.serve({ servedir: cwd, port, fallback: path.join(cwd, 'index.html') });
   const host = hosts[0] ?? 'localhost';
   console.log(`  ${c.green('▶')} http://${host}:${servedPort}  — watching src/, live-reload via /esbuild\n`);
 }
