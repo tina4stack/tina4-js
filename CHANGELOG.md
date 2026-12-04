@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.7.6
+
+### Fixed
+- **`tina4js dev` serves `index.html` for history-mode routes.** Reloading a deep link
+  such as `/products/7` answered 404, because the dev server only served files that
+  exist. A path that is not a file now gets the app's `index.html`, and `tina4 serve`
+  for a tina4-js project delegates to the same server, so one fix covers both. One
+  side effect: a missing asset such as `/missing.js` is answered with `index.html`
+  (200) rather than a 404, because esbuild's fallback cannot filter by extension. (#43, #44)
+- New projects from `tina4js create` depend on `tina4js ^1.7.6`, so their `tina4js dev`
+  picks up this fix.
+
+### Changed
+- npm releases are published through npm trusted publishing (OpenID Connect from the
+  `release` environment) with signed provenance; no long-lived npm token is used.
+- The tina4-js skill ships to every agent folder, including `.agents` for Hermes and
+  DeepSeek, and the AI rule files point at `CLAUDE.md` for the full API. (#40, #41, #42)
+- `llms.txt` follows the llmstxt.org format and is checked in CI. (#39)
+- Development only: happy-dom 21.0.4 clears a high-severity advisory in the test
+  toolchain; runtime dependencies remain empty. (#38)
+
 ## 1.7.5
 
 ### Changed

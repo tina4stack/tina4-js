@@ -39,7 +39,7 @@ describe('tina4js CLI onboarding', () => {
     const pkg = JSON.parse(readFileSync(join(dir, 'my-app/package.json'), 'utf-8'));
     const main = readFileSync(join(dir, 'my-app/src/main.ts'), 'utf-8');
 
-    expect(pkg.dependencies.tina4js).toBe('^1.7.5');
+    expect(pkg.dependencies.tina4js).toBe('^1.7.6');
     // The app build runs on esbuild via the tina4js CLI - no Vite anywhere.
     expect(pkg.scripts.dev).toBe('tina4js dev');
     expect(pkg.scripts.build).toBe('tina4js build');
