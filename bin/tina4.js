@@ -110,7 +110,7 @@ function createProject(name, withPwa, withCss) {
       typecheck: 'tsc --noEmit',
     },
     dependencies: {
-      tina4js: '^1.7.5',
+      tina4js: '^1.7.6',
       ...(withCss ? { 'tina4-css': '^2.0.0' } : {}),
     },
     devDependencies: {
