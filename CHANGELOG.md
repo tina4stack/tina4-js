@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- **New projects get a working `npm test` on a real DOM.** `tina4js create` writes
+  `tests/support/setup.mjs` (happy-dom on the Node globals, plus an esbuild TypeScript
+  loader) and two tests that change something and check the DOM followed: the home
+  counter follows its clicks, and `<app-header>` follows its `title` attribute. The
+  project gains one dev dependency, `happy-dom`; runtime dependencies stay empty. The
+  scaffold used to ship a test setup and lost it in the move to esbuild, which left
+  projects writing their own DOM stubs. A stub that renders once makes a frozen binding
+  look live, so those suites stayed green while the page was broken. The new tests are
+  proven against the framework source in CI, and shown to fail when a binding is frozen.
+
+### Fixed
+- **TINA4.md no longer teaches a binding that freezes.** Rule 1 said "Always use `.value`
+  to read/write signals", which is right in code and wrong in a template:
+  `${count.value}` renders once. Both the shipped `TINA4.md` and the one `create` writes
+  now say to bind the signal or a function, attributes included, and that `peek()` in
+  `render()`'s body freezes what it reads.
+- **The shipped `TINA4.md` no longer documents `import.meta.glob`.** The esbuild build
+  doesn't support it; the file now shows the `src/routes/index.ts` barrel the scaffold
+  uses.
+- **The tina4-js skill** says the same, explains how to test against a real DOM, and
+  its version header reads 1.7.7 (it said 1.5.2).
+- Development only: the test setup keeps Node's `console`. Copying happy-dom's silenced
+  every `console.log` in the suite, including the bundle sizes `npm run test:size` prints.
+
 ## 1.7.6
 
 ### Fixed
