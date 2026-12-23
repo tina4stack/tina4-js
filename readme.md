@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/tina4js"><img src="https://img.shields.io/npm/v/tina4js?color=7b1fa2&label=npm" alt="npm"></a>
-  <img src="https://img.shields.io/badge/tests-416%20passing-brightgreen" alt="Tests">
+  <img src="https://img.shields.io/badge/tests-418%20passing-brightgreen" alt="Tests">
   <img src="https://img.shields.io/badge/core-3.8KB%20gzipped-blue" alt="Core size">
   <img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero Deps">
   <a href="https://tina4.com/js"><img src="https://img.shields.io/badge/docs-tina4.com%2Fjs-7b1fa2" alt="Docs"></a>
@@ -65,7 +65,7 @@ Every module is built from scratch -- no node_modules bloat, no third-party runt
 Core is weighed with every chunk it loads; each other module is what it adds on top of core.
 Everything together, as the script-tag bundle `dist/tina4js.min.js`, is 12.9 KB.
 
-**416 tests across 25 test files. Zero dependencies. A 3.8 KB core, about 13 KB for everything.**
+**418 tests across 26 test files. Zero dependencies. A 3.8 KB core, about 13 KB for everything.**
 
 For full documentation visit **[tina4.com/javascript](https://tina4.com/js)**.
 

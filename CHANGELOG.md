@@ -14,6 +14,12 @@
   proven against the framework source in CI, and shown to fail when a binding is frozen.
 
 ### Fixed
+- **`import 'tina4js/debug'` works in a bundled app.** `package.json` declared
+  `"sideEffects": false`, so esbuild (and any bundler that honours the flag) dropped the
+  bare import with an "Ignoring this import" warning, and the overlay never loaded in a
+  built app, including the `tina4 init js` scaffold, whose `main.ts` starts with that
+  line. Only the debug entry is now marked as having side effects; everything else still
+  tree-shakes. `tests/side-effects.test.ts` bundles both cases through the package.
 - **TINA4.md no longer teaches a binding that freezes.** Rule 1 said "Always use `.value`
   to read/write signals", which is right in code and wrong in a template:
   `${count.value}` renders once. Both the shipped `TINA4.md` and the one `create` writes

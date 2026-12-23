@@ -61,7 +61,10 @@
       "import": "./dist/ai.es.js"
     }
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/debug.es.js",
+    "./dist/debug.cjs.js"
+  ],
   "bin": {
     "tina4js": "./bin/tina4.js"
   },
