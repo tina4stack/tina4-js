@@ -1,13 +1,13 @@
 # Cloudflare Workers + tina4-js Admin Dashboard
 
 A complete admin dashboard running on Cloudflare Workers with D1 database.
-Demonstrates how tina4-js's 1.5KB core replaces React's 42KB runtime on the edge.
+Demonstrates how tina4-js's 3.8 KB core replaces React's 42KB runtime on the edge.
 
 ## Architecture
 
 ```
 Cloudflare Worker (edge)
-  |-- serves static HTML + tina4-js bundle (< 5KB total)
+  |-- serves static HTML + tina4-js bundle (3.8 KB core, gzipped)
   |-- REST API endpoints (/api/users, /api/stats)
   |-- D1 SQLite database
   |-- tina4-js frontend (signals, components, routing, API client)
@@ -27,7 +27,7 @@ Cloudflare Worker (edge)
 | React + React DOM | ~42 KB | ~50ms |
 | Vue 3 | ~33 KB | ~40ms |
 | Preact | ~4 KB | ~15ms |
-| **tina4-js (core)** | **~1.5 KB** | **~5ms** |
+| **tina4-js (core)** | **~3.8 KB** | **~5ms** |
 
 ## Setup
 

@@ -24,6 +24,16 @@
   uses.
 - **The tina4-js skill** says the same, explains how to test against a real DOM, and
   its version header reads 1.7.7 (it said 1.5.2).
+- **The size gate measures what a browser loads, and the size claims match it.** Since
+  the move to esbuild code splitting, every `dist/*.es.js` entry is a small stub that
+  imports its chunks, and the gate weighed only the stub (core "weighed" 0.18 KB), so no
+  budget could fail. It now sums the gzip of the entry and every chunk it loads. Measured
+  that way, core is 3.8 KB, not 1.5 KB, and the script-tag bundle is 12.9 KB, not
+  10.3 KB. Budgets are the 1.7.7 size plus about 15%: core 4.5, router 3, api 1.5,
+  pwa 2, ws 2, sse 3, ai 3.5, storage 3, i18n 2.5, rtc 5, push 1, and 15 KB for the
+  bundle. The readme, TINA4.md, CLAUDE.md, the skill, the scaffold, the examples and
+  the package description now give these figures: "Under-4KB core" in place of
+  "1.5KB" and "Sub-3KB".
 - Development only: the test setup keeps Node's `console`. Copying happy-dom's silenced
   every `console.log` in the suite, including the bundle sizes `npm run test:size` prints.
 

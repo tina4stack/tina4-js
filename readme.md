@@ -6,13 +6,13 @@
 <h3 align="center">The Intelligent Native Application 4ramework</h3>
 
 <p align="center">
-  1.5KB core gzipped. Reactive frontend. Signals. Web Components. Zero dependencies.
+  3.8 KB core gzipped. Reactive frontend. Signals. Web Components. Zero dependencies.
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/tina4js"><img src="https://img.shields.io/npm/v/tina4js?color=7b1fa2&label=npm" alt="npm"></a>
-  <img src="https://img.shields.io/badge/tests-303%20passing-brightgreen" alt="Tests">
-  <img src="https://img.shields.io/badge/core-1.5KB%20gzipped-blue" alt="Core size">
+  <img src="https://img.shields.io/badge/tests-416%20passing-brightgreen" alt="Tests">
+  <img src="https://img.shields.io/badge/core-3.8KB%20gzipped-blue" alt="Core size">
   <img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero Deps">
   <a href="https://tina4.com/js"><img src="https://img.shields.io/badge/docs-tina4.com%2Fjs-7b1fa2" alt="Docs"></a>
 </p>
@@ -53,16 +53,19 @@ Every module is built from scratch -- no node_modules bloat, no third-party runt
 
 | Module | Gzipped | What it does |
 |--------|---------|-------------|
-| **Core** | 1.51 KB | Signals, computed, effect, batch, html tagged templates, Tina4Element web components |
-| **Router** | 0.12 KB | Client-side SPA routing, path params (`{id}`), guards, history/hash mode |
-| **API** | 1.49 KB | Fetch client with auth (Bearer + formToken + FreshToken rotation), interceptors, per-request headers/params |
-| **WebSocket** | 0.91 KB | Signal-driven status, auto-reconnect with exponential backoff, pipe() to signal, JSON auto-parse |
-| **PWA** | 1.16 KB | Service worker + manifest generation, cache strategies (network-first, cache-first, stale-while-revalidate) |
-| **SSE** | 1.33 KB | Server-Sent Events and NDJSON streaming, dual-mode (EventSource + fetch), reactive status signal |
-| **Storage** | 1.67 KB | `persist()` wrapper for signals: survives a page refresh, opt-in per signal, SSR-safe, with loud warnings on credential-shaped keys |
-| **Debug** | 5.11 KB | Dev overlay (Ctrl+Shift+D) -- signals, components, routes, API panels |
+| **Core** | 3.8 KB | Signals, computed, effect, batch, html tagged templates, Tina4Element web components |
+| **Router** | +1.4 KB | Client-side SPA routing, path params (`{id}`), guards, history/hash mode |
+| **API** | +1.1 KB | Fetch client with auth (Bearer + formToken + FreshToken rotation), interceptors, per-request headers/params |
+| **WebSocket** | +0.9 KB | Signal-driven status, auto-reconnect with exponential backoff, pipe() to signal, JSON auto-parse |
+| **PWA** | +1.3 KB | Service worker + manifest generation, cache strategies (network-first, cache-first, stale-while-revalidate) |
+| **SSE** | +1.6 KB | Server-Sent Events and NDJSON streaming, dual-mode (EventSource + fetch), reactive status signal |
+| **Storage** | +1.6 KB | `persist()` wrapper for signals: survives a page refresh, opt-in per signal, SSR-safe, with loud warnings on credential-shaped keys |
+| **Debug** | +6.9 KB | Dev overlay (Ctrl+Shift+D) -- signals, components, routes, API panels |
 
-**303 tests across 14 test files. Zero dependencies. Under 3KB for the full core.**
+Core is weighed with every chunk it loads; each other module is what it adds on top of core.
+Everything together, as the script-tag bundle `dist/tina4js.min.js`, is 12.9 KB.
+
+**416 tests across 25 test files. Zero dependencies. A 3.8 KB core, about 13 KB for everything.**
 
 For full documentation visit **[tina4.com/javascript](https://tina4.com/js)**.
 

@@ -14,9 +14,9 @@
 
 > Every few months there's a new JavaScript framework promising to change everything. Tina4-JS isn't that.
 >
-> It's a sub-5KB reactive framework built for developers who are tired of 200MB node_modules folders, fifteen config files, and build tools that take longer to set up than the app itself.
+> It's a reactive framework with a 3.8 KB core, built for developers who are tired of 200MB node_modules folders, fifteen config files, and build tools that take longer to set up than the app itself.
 >
-> Signals. Web components. Routing. API. WebSockets. PWA. Debug tools. All under 5 kilobytes gzipped. Zero dependencies.
+> Signals. Web components. Routing. API. WebSockets. PWA. Debug tools. The core is 3.8 kilobytes gzipped, and all of it together about 13. Zero dependencies.
 >
 > Let me show you how it works — from zero to a working real-time app in about 12 minutes.
 
@@ -24,12 +24,13 @@
 
 ```
 Module                              Gzipped
-Core (signals + html + component)   ~1.5 KB
-Router                              ~0.12 KB
-API                                 ~0.97 KB
-WebSocket                           ~0.91 KB
-PWA                                 ~1.16 KB
-Debug overlay                       ~5.1 KB (dev only)
+Core (signals + html + component)   ~3.8 KB
+Router                              +1.4 KB
+API                                 +1.1 KB
+WebSocket                           +0.9 KB
+PWA                                 +1.3 KB
+Debug overlay                       +6.9 KB (dev only)
+Everything (script-tag bundle)      ~12.9 KB
 ```
 
 > That's the entire framework. The debug overlay is dev-only — it tree-shakes out of your production build completely.
@@ -524,7 +525,7 @@ npx tina4 build --target python
 >
 > Reactive state with signals and computed values. Tagged template rendering with surgical DOM updates. Web components with scoped styles and reactive props. Client-side routing with guards and params. An API layer with auth, interceptors, and token rotation. Real-time WebSockets with auto-reconnect piped directly into signals. PWA support. A full debug overlay.
 >
-> Total bundle: under 5 kilobytes gzipped. Zero dependencies. Full TypeScript support. Tree-shakeable — only pay for what you import.
+> The core is 3.8 kilobytes gzipped, everything together about 13. Zero dependencies. Full TypeScript support. Tree-shakeable — only pay for what you import.
 >
 > 231 tests passing. Error isolation in effects. Exponential backoff in WebSockets. CSRF protection in API calls. Shadow DOM encapsulation in components.
 >
@@ -549,7 +550,7 @@ npx tina4 create my-app
 
 Throughout the video, consider these visual callouts:
 
-1. **Size comparison overlay** (Intro): Bar chart showing tina4js (~5KB) vs React+ReactDOM (~44KB) vs Vue (~33KB) vs Svelte (~18KB) — gzipped production sizes
+1. **Size comparison overlay** (Intro): Bar chart showing tina4js (~3.8KB core) vs React+ReactDOM (~44KB) vs Vue (~33KB) vs Svelte (~18KB) — gzipped production sizes
 2. **Signal flow diagram** (Scene 2): Animated arrow from `signal.value = X` -> subscriber notification -> DOM text node update
 3. **No Virtual DOM badge** (Scene 3): Quick graphic showing "Real DOM" vs "Virtual DOM diffing"
 4. **File tree highlight** (Scene 1): Highlight each generated file as you mention it

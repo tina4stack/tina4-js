@@ -391,7 +391,7 @@ Import only what you need. `sideEffects: false` enables tree-shaking.
 
 ### IIFE Bundle (no imports needed)
 
-When using the IIFE bundle (`dist/tina4js.min.js`, ~27.7KB raw / ~10.3KB gzipped), all APIs are exposed globally:
+When using the IIFE bundle (`dist/tina4js.min.js`, ~34 KB raw / ~12.9 KB gzipped), all APIs are exposed globally:
 ```html
 <script src="/js/tina4js.min.js"></script>
 <script>

@@ -175,5 +175,5 @@ This is the only knob, and it does nothing except quiet the console.
 
 ## Bundle size
 
-`tina4-js/storage` adds about 1 KB gzipped on top of the core. If your app
+`tina4-js/storage` adds about 1.6 KB gzipped on top of the core. If your app
 does not import from `tina4-js/storage`, it ships zero bytes.

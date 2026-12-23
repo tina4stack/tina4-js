@@ -345,13 +345,18 @@ if (import.meta.env.DEV) import('tina4js/debug');
 
 | Module | Gzipped |
 |--------|---------|
-| Core (signals + html + component) | ~1.51 KB |
-| Router | ~0.12 KB |
-| API | ~1.49 KB |
-| WebSocket | ~0.91 KB |
-| PWA | ~1.16 KB |
-| Debug overlay | ~5.11 KB |
-| **Total (core modules)** | **~5.19 KB** |
+| Core (signals + html + component) | 3.8 KB |
+| Router | +1.4 KB |
+| API | +1.1 KB |
+| WebSocket | +0.9 KB |
+| SSE | +1.6 KB |
+| PWA | +1.3 KB |
+| Storage (`persist`) | +1.6 KB |
+| i18n | +1.1 KB |
+| Debug overlay (dev only) | +6.9 KB |
+| **Everything (script-tag bundle)** | **12.9 KB** |
+
+Core is weighed with every chunk it loads; the other modules are what they add on top of it.
 
 ## Architecture
 

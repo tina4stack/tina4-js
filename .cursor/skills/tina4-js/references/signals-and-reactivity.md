@@ -256,5 +256,5 @@ function logout() {
 
 ### Bundle cost
 
-`dist/storage.es.js` is 4.44 KB raw, 1.67 KB gzipped. Apps that do not import from
-`tina4js/storage` ship zero bytes. The 1.5 KB core promise is untouched.
+`tina4js/storage` adds about 1.6 KB gzipped on top of the core. Apps that do not import
+from `tina4js/storage` ship none of it, and the core is unchanged.

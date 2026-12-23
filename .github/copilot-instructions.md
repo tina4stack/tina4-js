@@ -1,6 +1,6 @@
 # tina4-js Copilot Instructions
 
-Sub-3KB core, reactive JavaScript framework. Zero dependencies.
+Under-4KB core, reactive JavaScript framework. Zero dependencies.
 
 ## Signal API — .value Property Access
 
