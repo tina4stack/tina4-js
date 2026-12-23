@@ -11,10 +11,10 @@ description: >
   from 'tina4js'), use this skill for all frontend tasks.
 ---
 
-# tina4-js — Reactive Frontend Framework (v1.5.2)
+# tina4-js — Reactive Frontend Framework (v1.7.7)
 
-tina4-js is a lightweight reactive frontend framework (the full IIFE bundle is ~27.7KB raw,
-~10.3KB gzipped; the `core` module alone is ~1.5KB gzipped). Zero dependencies,
+tina4-js is a lightweight reactive frontend framework (the full script-tag bundle is ~34 KB raw,
+~12.9 KB gzipped; the `core` module is ~3.8 KB gzipped). Zero dependencies,
 no virtual DOM, no build complexity. It uses signals for reactivity, tagged template literals
 for DOM, and Web Components for encapsulation.
 
@@ -332,6 +332,30 @@ before the code exists. No mocks, no "it mounted" smoke test: reactivity is the 
 and a frozen `${signal.value}` where you needed `${signal}` is exactly the bug a real render check
 catches. The passing real check is the definition of done for a checklist item.
 
+**How: `npm test`, which every new project already has.** `tina4 init js` and `tina4js create`
+write `tests/support/setup.mjs` (happy-dom on the Node globals, plus an esbuild TypeScript loader)
+and two example tests, so a test imports the real page or component and drives it:
+
+```ts
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { homePage } from '../src/pages/home';
+
+test('the counter follows the clicks', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });   // pages may start timers
+  document.body.replaceChildren(homePage());
+  const plus = document.querySelectorAll<HTMLButtonElement>('.counter button')[1];
+  plus.click();
+  assert.equal(document.querySelector('.counter span')?.textContent, '1');   // CHANGED, not just mounted
+});
+```
+
+Every test changes something (a click, a signal write, `setAttribute`) and then checks the DOM
+followed; a test that only reads the first render can't see a frozen binding. **Never write your
+own DOM stub or shim** - one that renders once makes every binding look live, and the suite stays
+green while the page is broken. A project scaffolded before 1.7.7 has no `tests/support/`: copy it
+(and the `test` script and `happy-dom` dev dependency) from a fresh `tina4js create`.
+
 
 **Ghost tests are not acceptable, in any circumstances.** A ghost test is one
 that LOOKS like coverage and never actually runs, or runs and proves nothing.
@@ -402,7 +426,7 @@ discipline as a feature.
 
 ## Before you write code — the reuse ladder
 
-Climb in order; write new code only at the last rung. tina4-js is **sub-11 KB, zero dependencies** — reach for its primitives, not a framework.
+Climb in order; write new code only at the last rung. tina4-js is **about 13 KB gzipped for everything, zero dependencies** — reach for its primitives, not a framework.
 
 1. **Does it need to exist?** Re-read the request and trace the actual flow. The best change is often none.
 2. **Does tina4-js already do it?** Use the built-in primitives: reactivity → `signal`/`computed`/`effect`; DOM → `` html`` `` tagged templates + `Tina4Element`; persistence → `persist()`; HTTP → the `api` client; realtime → `ws`/`sse`/`rtc`; routing → `route`/`navigate`. **Never** reach for React/Vue/a state library/axios/a router lib.
@@ -430,21 +454,21 @@ this skill are the source of truth — apply them to whatever you write.
 ## Modules — What Each One Is
 
 tina4-js is tree-shakeable: import only what you use. Ten modules, each with its own entry point.
-Per-module gzip sizes below were measured via `npm run test:size` (macOS, v1.5.0); the `core`
-bundle is the sub-3KB headline budget.
+Gzip sizes below were measured with `npm run test:size` at v1.7.7: `core` with every chunk it
+loads, and each other module as what it adds on top of core (shared chunks download once).
 
 | Module | Import | Public exports | Gzip | What it does |
 |--------|--------|----------------|------|--------------|
-| **core** | `tina4js` / `tina4js/core` | `signal`, `computed`, `effect`, `batch`, `isSignal`, `html`, `Tina4Element` | 1.49 KB | Reactive primitives (signals), the `html` tagged-template DOM renderer, and the `Tina4Element` Web Component base. Everything reactive lives here — the headline <3 KB bundle. |
-| **router** | `tina4js/router` | `route`, `navigate`, `router` | 0.12 KB | Hash-based client-side routing with `{param}` patterns, guards, and a `change` event. |
-| **api** | `tina4js/api` | `api` | 2.27 KB | `fetch` wrapper: Bearer + formToken auth, request/response interceptors, JSON, consistent result shape — talks to Tina4 backends. |
-| **ws** | `tina4js/ws` | `ws` | 0.89 KB | Signal-driven WebSocket client with auto-reconnect; `status`/`connected` are signals you bind straight into templates. |
-| **sse** | `tina4js/sse` | `sse` | 1.30 KB | Signal-driven Server-Sent-Events / NDJSON streaming client (same reconnect + signal-status shape as `ws`). |
-| **rtc** | `tina4js/rtc` | `rtc`, `rtcConfig` | 2.75 KB | Signal-driven realtime-collaboration client for a Tina4 backend's `realtime()` mount: mesh WebRTC calls (`rtc.call`, perfect negotiation), persistent chat (`rtc.chat`), and permissioned file up/download (`rtc.upload`/`rtc.fetchBlob`). Media is peer-to-peer; the server only relays SDP/ICE. |
-| **storage** | `tina4js/storage` | `persist`, `clearPersistedKeys` | (folds into app) | Persist a signal to `localStorage` — versioned, cross-tab, migratable. **Never store secrets/tokens/PII** — `localStorage` is XSS-readable (see `STORAGE.md`). |
-| **i18n** | `tina4js/i18n` | `createI18n`, `i18n`, `t`, `setLocale`, `getLocale` | 1.2 KB | Reactive translations (the active locale is a signal, so `t()` re-renders on `setLocale()`) + browser `Intl` number/currency/date/relativeTime + RTL `dir()`. Mirrors the backend Tina4 `I18n` API. |
-| **pwa** | `tina4js/pwa` | `pwa` | 1.16 KB | Runtime web-manifest injection + service-worker registration for installable/offline apps. The manifest is generated and injected as a blob at runtime; the service worker is NOT — `register()` loads `swUrl` (or `/sw.js`), and `pwa.generateServiceWorker()` emits the SW source to write to disk. |
-| **debug** | `import 'tina4js/debug'` | side-effect (auto-enables) | dev-only | Mounts a dev overlay (Ctrl+Shift+D) that tracks signals, components, routes, and API calls. Never ship to production. |
+| **core** | `tina4js` / `tina4js/core` | `signal`, `computed`, `effect`, `batch`, `isSignal`, `html`, `Tina4Element` | 3.8 KB | Reactive primitives (signals), the `html` tagged-template DOM renderer, and the `Tina4Element` Web Component base. Everything reactive lives here — every other module builds on it. |
+| **router** | `tina4js/router` | `route`, `navigate`, `router` | +1.4 KB | Hash-based client-side routing with `{param}` patterns, guards, and a `change` event. |
+| **api** | `tina4js/api` | `api` | +1.1 KB | `fetch` wrapper: Bearer + formToken auth, request/response interceptors, JSON, consistent result shape — talks to Tina4 backends. |
+| **ws** | `tina4js/ws` | `ws` | +0.9 KB | Signal-driven WebSocket client with auto-reconnect; `status`/`connected` are signals you bind straight into templates. |
+| **sse** | `tina4js/sse` | `sse` | +1.6 KB | Signal-driven Server-Sent-Events / NDJSON streaming client (same reconnect + signal-status shape as `ws`). |
+| **rtc** | `tina4js/rtc` | `rtc`, `rtcConfig` | +3.5 KB | Signal-driven realtime-collaboration client for a Tina4 backend's `realtime()` mount: mesh WebRTC calls (`rtc.call`, perfect negotiation), persistent chat (`rtc.chat`), and permissioned file up/download (`rtc.upload`/`rtc.fetchBlob`). Media is peer-to-peer; the server only relays SDP/ICE. |
+| **storage** | `tina4js/storage` | `persist`, `clearPersistedKeys` | +1.6 KB | Persist a signal to `localStorage` — versioned, cross-tab, migratable. **Never store secrets/tokens/PII** — `localStorage` is XSS-readable (see `STORAGE.md`). |
+| **i18n** | `tina4js/i18n` | `createI18n`, `i18n`, `t`, `setLocale`, `getLocale` | +1.1 KB | Reactive translations (the active locale is a signal, so `t()` re-renders on `setLocale()`) + browser `Intl` number/currency/date/relativeTime + RTL `dir()`. Mirrors the backend Tina4 `I18n` API. |
+| **pwa** | `tina4js/pwa` | `pwa` | +1.3 KB | Runtime web-manifest injection + service-worker registration for installable/offline apps. The manifest is generated and injected as a blob at runtime; the service worker is NOT — `register()` loads `swUrl` (or `/sw.js`), and `pwa.generateServiceWorker()` emits the SW source to write to disk. |
+| **debug** | `import 'tina4js/debug'` | side-effect (auto-enables) | +6.9 KB, dev-only | Mounts a dev overlay (Ctrl+Shift+D) that tracks signals, components, routes, and API calls. Never ship to production. |
 
 ## Staying current: check for tina4-js updates
 
@@ -474,8 +498,8 @@ itself — signals, `html`, components — the rules below are the source of tru
 ## The Lazy Frontend Ladder
 
 The frontend is where over-building hurts most: a component library for a button, a state
-manager for three variables, an npm dependency for what the platform already does. tina4-js is
-~1.5KB precisely because it leans on the browser. Before adding code or a dependency, stop at the
+manager for three variables, an npm dependency for what the platform already does. tina4-js stays
+small (a 3.8 KB core) precisely because it leans on the browser. Before adding code or a dependency, stop at the
 FIRST rung that holds.
 
 1. **Does this need to exist at all?** (YAGNI)
@@ -488,7 +512,7 @@ FIRST rung that holds.
    `Tina4Element` for components, and the `router` / `api` / `ws` / `sse` / `persist` modules.
    Do not import React/Vue patterns here.
 4. **Is there an installed dependency that covers it?** Use it. Adding a new npm package to a
-   1.5KB app is a decision, not a reflex.
+   4 KB framework is a decision, not a reflex.
 5. **Can it be one line?** Make it one line.
 6. **Only then:** the minimum code that works.
 
@@ -529,6 +553,24 @@ The pattern:
 - `${value}` — static, evaluated once, never updates
 
 **If your UI isn't updating, you probably used a static value where you needed a signal or function.**
+
+**The same rule covers attributes and `render()`'s body.** In a `Tina4Element`, `render()` runs
+inside an effect: a `.value` read in its body (outside any `${}` hole) re-renders the WHOLE
+component on every change. Don't "fix" that with `.peek()` - `peek()` reads once and never again,
+so whatever it fed is frozen. Move the read into a hole instead:
+
+```ts
+// ❌ frozen: peek() in the body, bound as a plain value - the class never changes
+render() {
+  const cls = this.status.peek() === 'won' ? 'status won' : 'status';
+  return html`<p class=${cls}>...</p>`;
+}
+
+// ✅ live: the read happens inside the binding, render() still runs once
+render() {
+  return html`<p class=${() => this.status.value === 'won' ? 'status won' : 'status'}>...</p>`;
+}
+```
 
 **WARNING about false/null/undefined:**
 ```ts

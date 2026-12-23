@@ -5,7 +5,7 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 /**
- * tina4js — Sub-3KB core, reactive framework.
+ * tina4js — Under-4KB core, reactive framework.
  *
  * Signals + tagged template rendering + web components + routing + API + PWA.
  */
