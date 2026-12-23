@@ -11,7 +11,7 @@ description: >
   from 'tina4js'), use this skill for all frontend tasks.
 ---
 
-# tina4-js — Reactive Frontend Framework (v1.5.2)
+# tina4-js — Reactive Frontend Framework (v1.7.7)
 
 tina4-js is a lightweight reactive frontend framework (the full IIFE bundle is ~27.7KB raw,
 ~10.3KB gzipped; the `core` module alone is ~1.5KB gzipped). Zero dependencies,
@@ -332,6 +332,30 @@ before the code exists. No mocks, no "it mounted" smoke test: reactivity is the 
 and a frozen `${signal.value}` where you needed `${signal}` is exactly the bug a real render check
 catches. The passing real check is the definition of done for a checklist item.
 
+**How: `npm test`, which every new project already has.** `tina4 init js` and `tina4js create`
+write `tests/support/setup.mjs` (happy-dom on the Node globals, plus an esbuild TypeScript loader)
+and two example tests, so a test imports the real page or component and drives it:
+
+```ts
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { homePage } from '../src/pages/home';
+
+test('the counter follows the clicks', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });   // pages may start timers
+  document.body.replaceChildren(homePage());
+  const plus = document.querySelectorAll<HTMLButtonElement>('.counter button')[1];
+  plus.click();
+  assert.equal(document.querySelector('.counter span')?.textContent, '1');   // CHANGED, not just mounted
+});
+```
+
+Every test changes something (a click, a signal write, `setAttribute`) and then checks the DOM
+followed; a test that only reads the first render can't see a frozen binding. **Never write your
+own DOM stub or shim** - one that renders once makes every binding look live, and the suite stays
+green while the page is broken. A project scaffolded before 1.7.7 has no `tests/support/`: copy it
+(and the `test` script and `happy-dom` dev dependency) from a fresh `tina4js create`.
+
 
 **Ghost tests are not acceptable, in any circumstances.** A ghost test is one
 that LOOKS like coverage and never actually runs, or runs and proves nothing.
@@ -529,6 +553,24 @@ The pattern:
 - `${value}` — static, evaluated once, never updates
 
 **If your UI isn't updating, you probably used a static value where you needed a signal or function.**
+
+**The same rule covers attributes and `render()`'s body.** In a `Tina4Element`, `render()` runs
+inside an effect: a `.value` read in its body (outside any `${}` hole) re-renders the WHOLE
+component on every change. Don't "fix" that with `.peek()` - `peek()` reads once and never again,
+so whatever it fed is frozen. Move the read into a hole instead:
+
+```ts
+// ❌ frozen: peek() in the body, bound as a plain value - the class never changes
+render() {
+  const cls = this.status.peek() === 'won' ? 'status won' : 'status';
+  return html`<p class=${cls}>...</p>`;
+}
+
+// ✅ live: the read happens inside the binding, render() still runs once
+render() {
+  return html`<p class=${() => this.status.value === 'won' ? 'status won' : 'status'}>...</p>`;
+}
+```
 
 **WARNING about false/null/undefined:**
 ```ts
