@@ -25,6 +25,13 @@
   `${count.value}` renders once. Both the shipped `TINA4.md` and the one `create` writes
   now say to bind the signal or a function, attributes included, and that `peek()` in
   `render()`'s body freezes what it reads.
+- **The tina4-js skill stops forbidding code that works.** It said static text next to a
+  `${...}` in an attribute is dropped, so `class="card ${...}"` was wrong. The binder
+  keeps the static text and re-binds on change (`tests/xss-hardening.test.ts` A1). The
+  skill now documents the URL filter (`javascript:`, `vbscript:` and non-image `data:`
+  values are written as `""`), that a route handler's plain string renders as text with
+  `rawHtml()` as the opt-in, the `push` and `ai` modules, and `push.subscribe()` in place
+  of the raw `pushManager` call (tina4-documentation#186).
 - **The shipped `TINA4.md` no longer documents `import.meta.glob`.** The esbuild build
   doesn't support it; the file now shows the `src/routes/index.ts` barrel the scaffold
   uses.
