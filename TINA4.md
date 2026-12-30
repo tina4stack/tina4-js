@@ -22,34 +22,37 @@
 ## File Conventions
 
 - Components: `src/components/kebab-case.ts`
-- Routes: `src/routes/index.ts`, or one file per feature wired with a wildcard (below)
+- Routes: `src/routes/index.ts`, the barrel that imports one file per feature (below)
 - Pages: `src/pages/kebab-case.ts`
 - Static files: `src/public/`
 - Styles: `src/public/css/`
 
-**Wildcard imports.** `route()` appends to the router table and `customElements.define()`
-runs at module scope, so importing a file *is* registering what it declares. One glob
-replaces the whole barrel file:
+**Wire folders with a barrel.** `route()` appends to the router table and
+`customElements.define()` runs at module scope, so importing a file *is* registering what it
+declares. The build runs on esbuild, which has no `import.meta.glob`, so list each file once:
 
 ```ts
+// src/routes/index.ts
+import './home';
+import './about';
+
 // src/main.ts
 import { route, router, html } from 'tina4js';
+import './routes/index';
+import './components/app-header';
 
-import.meta.glob('./routes/*.ts', { eager: true });
-import.meta.glob('./components/**/*.ts', { eager: true });
-
-route('*', () => html`<h1>404</h1>`);   // catch-all AFTER the glob
+route('*', () => html`<h1>404</h1>`);   // catch-all LAST, so a real route always wins
 router.start({ target: '#root', mode: 'history' });
 ```
 
-`{ eager: true }` is mandatory. Without it the glob returns loader functions nobody calls,
-so nothing registers at all. Keep the catch-all out of the globbed folder: glob keys arrive
-in alphabetical path order and the router takes the first matching pattern, so a `404.ts`
-inside the folder renders for every path.
+The router takes the first matching pattern, so keep the catch-all out of the routes folder:
+a `404.ts` imported before the real routes renders for every path.
 
 ## Rules
 
-1. Always use `.value` to read/write signals
+1. In code, read and write signals with `.value`. In a template, bind the signal itself
+   (`${count}`) or a function (`${() => count.value * 2}`): `${count.value}` renders once and
+   never updates. The same goes for attributes: `class=${() => ...}`
 2. Always return `` html`...` `` from `render()` and route handlers
 3. Route params use `{name}` syntax: `` route('/user/{id}', ({ id }) => ...) ``
 4. Event handlers use `@` prefix: `` @click=${handler} ``, `` @input=${handler} ``
@@ -63,8 +66,12 @@ inside the folder renders for every path.
 12. `api.configure()` must be called before any API calls if you need auth or a base URL
 13. `persist()` is for user preferences only — never tokens, passwords, personal data, or any
     credentials. localStorage is XSS-readable. See `STORAGE.md` for the full dangers list.
-14. Wire folders with `import.meta.glob(pattern, { eager: true })` instead of a hand-written
-    barrel. The pattern must be a literal string, and `route('*', ...)` goes after the glob
+14. Wire folders with a hand-written barrel (one `import './feature'` per module in
+    `src/routes/index.ts`); `route('*', ...)` goes last so a real route always wins
+15. Keep signal reads in the template's `${}` holes, not in `render()`'s body. A `.value` read
+    there re-renders the whole component, and swapping it for `.peek()` freezes it for good
+16. `npm test` runs `tests/**/*.test.ts` on a real DOM (happy-dom) with the real renderer. A
+    test must change something (a click, a signal, an attribute) and check the DOM followed
 
 ## Signal Patterns
 
@@ -338,13 +345,18 @@ if (import.meta.env.DEV) import('tina4js/debug');
 
 | Module | Gzipped |
 |--------|---------|
-| Core (signals + html + component) | ~1.51 KB |
-| Router | ~0.12 KB |
-| API | ~1.49 KB |
-| WebSocket | ~0.91 KB |
-| PWA | ~1.16 KB |
-| Debug overlay | ~5.11 KB |
-| **Total (core modules)** | **~5.19 KB** |
+| Core (signals + html + component) | 3.8 KB |
+| Router | +1.4 KB |
+| API | +1.1 KB |
+| WebSocket | +0.9 KB |
+| SSE | +1.6 KB |
+| PWA | +1.3 KB |
+| Storage (`persist`) | +1.6 KB |
+| i18n | +1.1 KB |
+| Debug overlay (dev only) | +6.9 KB |
+| **Everything (script-tag bundle)** | **12.9 KB** |
+
+Core is weighed with every chunk it loads; the other modules are what they add on top of it.
 
 ## Architecture
 
@@ -395,5 +407,5 @@ import type { PropType } from 'tina4js';
 4. **Not returning from `render()`**: Always `return html\`...\``
 5. **Missing `api.configure()`**: Must configure before making authenticated requests
 6. **Using `api.get('/users/{id}', { id: 42 })`**: Changed to `api.get('/users/42')` — use params for query strings: `api.get('/users', { params: { id: 42 } })`
-7. **`import.meta.glob` without `{ eager: true }`**: returns loader functions nobody calls, so no route registers and no tag is defined — a silent no-op
-8. **A `404.ts` inside a globbed routes folder**: registers `*` before the real routes and renders 404 for every path. Register the catch-all after the glob
+7. **`import.meta.glob`**: the build runs on esbuild, which doesn't support it. List each route file in `src/routes/index.ts` instead
+8. **A catch-all registered before the real routes**: `route('*', ...)` matches every path, so it renders 404 everywhere. Register it last

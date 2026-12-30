@@ -14,11 +14,12 @@ import { GlobalWindow } from "happy-dom";
 
 const window = new GlobalWindow({ url: "http://localhost/" });
 
-// Keep Node's own infrastructure and timers (node:test's mock.timers patches the
+// Keep Node's own infrastructure, console and timers (happy-dom's console prints
+// nothing, so copying it silenced every console.log, test:size's figures included) (node:test's mock.timers patches the
 // Node timers; happy-dom's would shadow them and break fake-timer tests).
 const KEEP_NODE = new Set([
   "global", "globalThis", "process", "require", "module", "exports",
-  "__dirname", "__filename", "Buffer", "queueMicrotask",
+  "__dirname", "__filename", "Buffer", "console", "queueMicrotask",
   "setTimeout", "clearTimeout", "setInterval", "clearInterval",
   "setImmediate", "clearImmediate",
 ]);

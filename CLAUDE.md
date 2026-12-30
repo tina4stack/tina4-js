@@ -1,6 +1,6 @@
 # tina4-js
 
-Version 1.7.6 — 1.5KB core gzipped, reactive JavaScript framework. Signals, Web Components, routing, API client, WebSocket, SSE/NDJSON streaming, typed AI event stream (ADR-0060/0061), PWA, persistent signal storage, internationalization (i18n), and debug overlay. Zero dependencies.
+Version 1.7.6 — 3.8 KB core gzipped, reactive JavaScript framework. Signals, Web Components, routing, API client, WebSocket, SSE/NDJSON streaming, typed AI event stream (ADR-0060/0061), PWA, persistent signal storage, internationalization (i18n), and debug overlay. Zero dependencies.
 
 ## Build & Test
 
@@ -257,7 +257,7 @@ feed.on("message", (data, event) => console.log(event, data));
 stream.close();
 ```
 
-Features: dual-mode (EventSource + fetch/NDJSON), named events, auto-reconnect with exponential backoff, JSON auto-parsing, pipe to signal. 1.30KB gzipped.
+Features: dual-mode (EventSource + fetch/NDJSON), named events, auto-reconnect with exponential backoff, JSON auto-parsing, pipe to signal. Adds 1.6 KB gzipped on top of the core.
 
 ### AI — Typed AiEvent stream (ADR-0060 + ADR-0061)
 

@@ -12,7 +12,7 @@
  * to a Cloudflare Durable Object for realtime messaging.
  *
  * Traditional approach: ship React + a WebSocket library (~50KB+)
- * Islands approach: ship tina4-js core + ws module (~2.4KB)
+ * Islands approach: ship tina4-js core + ws module (~4.7KB)
  */
 
 export function ChatPage() {

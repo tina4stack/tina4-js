@@ -139,7 +139,15 @@ html\`<ul>\${() => items.value.map(i => html\`<li>\${i}</li>\`)}</ul>\`;
 
 | Module | Gzipped |
 |--------|---------|
-| Core (signals + html + component) | 2.44 KB |
-| Router | 1.13 KB |
-| API | 0.82 KB |
-| PWA | 1.13 KB |
+| Core (signals + html + component) | 3.8 KB |
+| Router | +1.4 KB |
+| API | +1.1 KB |
+| WebSocket | +0.9 KB |
+| SSE | +1.6 KB |
+| PWA | +1.3 KB |
+| Storage (`persist`) | +1.6 KB |
+| i18n | +1.1 KB |
+| Debug overlay (dev only) | +6.9 KB |
+| **Everything (script-tag bundle)** | **12.9 KB** |
+
+Core is weighed with every chunk it loads; the other modules are what they add on top of it.

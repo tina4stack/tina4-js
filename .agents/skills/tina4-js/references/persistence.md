@@ -234,6 +234,6 @@ how to survive a refresh.
 
 ## Bundle cost
 
-About 1 KB gzipped on top of the core, only when imported. Tree-shaking is
+About 1.6 KB gzipped on top of the core, only when imported. Tree-shaking is
 NOT required — the storage entry is a separate package export, so the bytes
 never ship if your code does not `import` from `tina4js/storage`.

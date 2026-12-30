@@ -11,7 +11,7 @@
  * This gives every page access to tina4-js web components (islands)
  * without shipping React to the browser.
  *
- * tina4-js loads: ~1.5KB gzipped (core: signals + html + component)
+ * tina4-js loads: ~3.8KB gzipped (core: signals + html + component)
  * React would be: ~42KB gzipped (react + react-dom)
  *
  * The page HTML is streamed by RedwoodSDK's RSC pipeline.

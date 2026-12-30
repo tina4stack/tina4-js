@@ -8,7 +8,7 @@
  * Dashboard Page — Server Component with tina4-js islands
  *
  * Layout and static content: server-rendered (zero JS)
- * Interactive widgets: tina4-js islands (1.5KB)
+ * Interactive widgets: tina4-js islands (3.8 KB core)
  *
  * Compare this to a typical React dashboard where the ENTIRE page
  * ships as a client component (42KB React + your code).

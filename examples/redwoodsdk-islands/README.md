@@ -8,7 +8,7 @@ RedwoodSDK uses React Server Components to stream HTML from the edge. When you n
 
 ## The Solution
 
-Replace React client components with **tina4-js Web Components** (1.5KB). The server still renders everything with RSC. But interactive "islands" are native custom elements powered by tina4-js signals — no React runtime on the client.
+Replace React client components with **tina4-js Web Components** (3.8 KB core). The server still renders everything with RSC. But interactive "islands" are native custom elements powered by tina4-js signals — no React runtime on the client.
 
 ```
 Server (RedwoodSDK + RSC)         Client (browser)

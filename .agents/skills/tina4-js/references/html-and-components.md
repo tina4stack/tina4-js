@@ -150,11 +150,17 @@ Done that way, `render()` effectively runs once and reactivity is surgical (the 
 `${() => …}` bindings update in place). Read a `.value` directly in `render()` only if you
 genuinely want the entire component to re-render on that signal.
 
+**Don't swap the body read for `.peek()`.** `peek()` is an untracked read: it takes the value
+once, so anything built from it in the body (a class, a label, a prebuilt list of nodes) is
+frozen at the first render. Put the read inside a `${() => …}` hole instead, for attributes
+too: `class=${() => …}`.
+
 ```ts
 // ✅ render runs once; the ${count} binding updates the text node in place
 render() { return html`<p>Count: ${this.count}</p>`; }
 
 // ❌ reads .value in the render body → the whole component re-renders on every change
+// ❌ and peek() in the render body → never updates at all
 render() { return html`<p>Count: ${this.count.value}</p>`; }
 ```
 
@@ -385,7 +391,7 @@ Import only what you need. `sideEffects: false` enables tree-shaking.
 
 ### IIFE Bundle (no imports needed)
 
-When using the IIFE bundle (`dist/tina4js.min.js`, ~27.7KB raw / ~10.3KB gzipped), all APIs are exposed globally:
+When using the IIFE bundle (`dist/tina4js.min.js`, ~34 KB raw / ~12.9 KB gzipped), all APIs are exposed globally:
 ```html
 <script src="/js/tina4js.min.js"></script>
 <script>

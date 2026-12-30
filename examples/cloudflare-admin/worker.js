@@ -7,7 +7,7 @@
 /**
  * Cloudflare Worker — tina4-js Admin Dashboard
  *
- * Serves a reactive admin panel powered by tina4-js (1.5KB gzip).
+ * Serves a reactive admin panel powered by tina4-js (3.8 KB gzip core).
  * REST API backed by D1 (SQLite on the edge).
  *
  * Routes:

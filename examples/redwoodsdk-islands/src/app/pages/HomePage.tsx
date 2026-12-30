@@ -26,7 +26,7 @@ export function HomePage() {
             <div className="label">React client bundle</div>
           </div>
           <div className="size-box">
-            <div className="val accent">1.5 KB</div>
+            <div className="val accent">3.8 KB</div>
             <div className="label">tina4-js islands</div>
           </div>
         </div>
@@ -71,7 +71,7 @@ export function HomePage() {
         </p>
       </div>
 
-      {/* These are tina4-js islands — self-contained, reactive, ~1.5KB total */}
+      {/* These are tina4-js islands — self-contained, reactive, on a ~3.8KB core */}
       <div className="section">
         <h2 style={{ marginBottom: "1rem" }}>
           Live islands <span className="badge badge-island">tina4-js</span>

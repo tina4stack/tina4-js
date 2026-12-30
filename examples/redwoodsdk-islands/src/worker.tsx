@@ -8,7 +8,7 @@
  * RedwoodSDK + tina4-js Islands
  *
  * Server renders pages with React Server Components.
- * Interactive islands use tina4-js web components (1.5KB)
+ * Interactive islands use tina4-js web components (3.8 KB core)
  * instead of React client components (42KB).
  *
  * The best of both worlds:
